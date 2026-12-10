@@ -13,9 +13,12 @@ description: Close a build run - check the run's definition of done, run a short
 3. **Lessons.** For each fix, ask "would a test or a real-system check in
    /spec-build have caught it?" Write the answer as a one-line lesson.
    Lessons that apply to any project are worth sending back to the
-   framework (an issue or PR on the spec-first repo).
+   framework (an issue or PR on the spec-first repo). If `ponytail-debt`
+   is available, run it to list the shortcuts the run deferred; each one
+   becomes a fix in the soak or an item for /spec-feature.
 4. **Final review card** from `${CLAUDE_PLUGIN_ROOT}/templates/review-card.md`: what the owner
    opens, what changed, every gated PR merged on their behalf, open items,
-   the soak result, the teach-back question.
+   the soak result, the teach-back question. Clean its prose with `unslop`
+   if available.
 5. Owner verdict: CLOSED, or REOPEN with notes. On CLOSED, the spec
    status says closed with the date; later changes are features.

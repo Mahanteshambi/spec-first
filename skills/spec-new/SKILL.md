@@ -17,6 +17,9 @@ then one question. No app code, no deletions, until the spec is approved.
 3. Check the ground: does CI run (push a no-op branch or read the last run)?
    Is there a test database per session? Note failures in `audit.md`; they
    are owner items, not things to work around silently.
+4. Check the companions: list which skills in `${CLAUDE_PLUGIN_ROOT}/COMPANIONS.md`
+   are available in this session. Name the missing ones once in the setup
+   summary. Never install them; every step below runs without them.
 
 ## Phase A: Define (owner approves each step)
 
@@ -27,6 +30,8 @@ then one question. No app code, no deletions, until the spec is approved.
 - Write: what exists, labels (keep / hide / delete / unknown), data sources
   and where numbers of record come from, 2–3 fresh-start options with a
   recommendation. Stop. 5-line summary.
+- On a large codebase, `graphify` (if available) can map it before the
+  auditors start.
 
 ### A2 Grill → `brief.md`
 - Ask with the answer picker (AskUserQuestion) if available, otherwise in
@@ -34,6 +39,9 @@ then one question. No app code, no deletions, until the spec is approved.
 - Cover: goal and why, success, non-goals and anti-goals, what to keep,
   hide and delete, money, risk and data limits, who uses it, data sources, how
   often, what the product must never do.
+- If `grill-with-docs` is available, offer it: the owner types
+  `/grill-with-docs` for a longer interview that also writes a glossary and
+  ADRs. Turn what it settles into `brief.md`.
 - Mark every line `[owner]` or `[proposal]`. Stop for "brief is right".
 
 ### A3 Debate → `debate/<role>.md`, then `decisions.md`
@@ -44,11 +52,15 @@ then one question. No app code, no deletions, until the spec is approved.
   another domain expert if the project spans two domains.
 - Moderate: merge agreement into "agreed", cut what the brief rules out,
   and reduce the rest to at most ~8 owner choices. Ask them one at a time.
+- If the project touches money, auth, secrets or outside input and
+  `security-audit` is available, use it to check the red team's security
+  points against the existing code (a focused review, not a full audit).
 - Record each answer as `D<n>` with the date and the owner's own words.
 
 ### A4 See it → `mockups/`, `diagrams.md`
-- 2–3 directions, built in parallel (use a frontend-design skill if one is installed),
-  realistic but fictional numbers. Serve locally, screenshot, show side
+- 2–3 directions, built in parallel, with realistic but fictional numbers.
+  Use `impeccable` if available (`shape` before building, `critique` on
+  each direction), otherwise a frontend-design skill if one is installed. Serve locally, screenshot, show side
   by side. Offer real swatches for colour choices, not words.
 - Iterate until one direction is locked (a `D<n>`). Mermaid diagrams for
   system, data flow, daily routine, state machines; they must parse.
@@ -66,6 +78,9 @@ then one question. No app code, no deletions, until the spec is approved.
   this without asking a single question?"). If the spec is large, split
   the review by area and run reviewers in parallel, then `fixer` agents
   in parallel, one per area. Rule on conflicts yourself and log the rulings.
+- If `unslop` is available, run its cleanup on the prose of `brief.md`,
+  `spec.md` and the summary. Prose only: never IDs, code, numbers or the
+  meaning of a requirement.
 - Present for approval. On "approve", mark status approved and add a `D<n>`.
 
 ## Before Phase B

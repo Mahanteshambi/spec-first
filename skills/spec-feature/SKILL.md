@@ -16,7 +16,10 @@ at a time with the answer picker.
 3. **Debate only if risky** (money, data of record, security, a migration that
    drops anything): 2–3 of the role agents (red team always, plus the roles the feature touches), owner choices into
    `decisions.md`. Otherwise record your calls there as `[proposal]`.
-4. **Mockup only if there is a screen.** One direction plus one alternative.
+   For money, auth, secrets or outside input, add a `security-audit` review
+   of the code the feature touches if that skill is available.
+4. **Mockup only if there is a screen.** One direction plus one alternative,
+   with `impeccable` if available.
 5. **Spec delta.** New or changed `**AREA-NNN**` requirements with examples,
    in a new numbered spec folder or as a dated amendment to the live spec
    (spec first, then tests, then code, in the same PR). Slices in `tasks.md`

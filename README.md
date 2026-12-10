@@ -62,6 +62,16 @@ so the spec and the code can be checked against each other.
 The debate agents run in parallel; your main session moderates and turns their
 positions into a short list of choices for you.
 
+## Companion skills (optional)
+
+Some steps get better with outside skill packs: Matt Pocock's `grill-with-docs`
+and `tdd`, `impeccable` for screens, `unslop` for prose, `ponytail-review` and
+`ponytail-debt` for code review, and Cloudflare's `security-audit` for slices
+that touch money, auth or secrets. Each step uses one if it is installed and
+falls back to its built-in version if not. spec-first never installs them.
+[COMPANIONS.md](COMPANIONS.md) says where each one fits and how to install the
+skills without their always-on hooks.
+
 ## Install
 
 ```
