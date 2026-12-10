@@ -22,7 +22,7 @@ two sessions.
 1. Read `tasks.md` for the slice, its requirements in `spec.md`, the gates
    in CLAUDE.md. Mark the slice `IN PROGRESS`.
 2. Acceptance tests first, named `test_<AREA>_<NNN>_<short>`, xfail-strict
-   until the code lands.
+   until the code lands. Use `tdd` if available.
 3. Build. Anything that changes behaviour lands in the spec first, same PR.
 4. **Real-system check.** Exercise every outside system the slice touches
    for real, at the smallest safe scale: sandbox, read-only call, or a
@@ -30,6 +30,11 @@ two sessions.
    limits, auth expiry). Fixtures alone are not enough. Note what was checked.
 5. Run the full local checks (lint, types, tests, spec gate). If CI is down,
    say so on the card; local checks are not a silent substitute.
+   Then the companion checks, each if available (see `COMPANIONS.md`):
+   `ponytail-review` on the slice's diff; `impeccable` audit on any screen
+   the slice changes; `security-audit` review of the diff when the slice
+   touches money, auth, secrets or outside input. Fix what they find inside
+   the slice, or write on the card why not.
 6. PR. Merge only if no gate in CLAUDE.md covers it; otherwise it goes to
    the coordinator as an owner item with exact steps.
 7. Deploy outside any blackout window in CLAUDE.md; verify it is live.
